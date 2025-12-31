@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <div class="wrepper">
+      <form id="form">
+        <input
+          id="input"
+          type="text"
+          placeholder="write a task"
+          maxlength="20"
+        />
+        <button class="btn" type="submit">add</button>
+      </form>
+      <div class="list wrepper">
+        <ul id="list"></ul>
+      </div>
+    </div>
+    <script>
+      let form = document.getElementById("form");
+      let input = document.getElementById("input");
+      let list = document.getElementById("list");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (list.children.length >= 5) {
+          alert("5 ta limit tugadi");
+          return;
+        }
+        let triminput = input.value.trim();
+        if (triminput === "") return;
+        let li = document.createElement("li");
+        li.textContent = triminput;
+        let btn = document.createElement("button");
+        btn.textContent = "Delete";
+        btn.classList.add("delete-btn");
+        btn.addEventListener("click", () => li.remove());
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    </script>
+  </body>
+</html>
